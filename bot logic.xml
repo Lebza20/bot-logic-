@@ -1,0 +1,58 @@
+<statement name="MARKET">
+  <block type="trade_definition_market">
+    <field name="MARKET_LIST">synthetic_index</field>
+    <field name="SUBMARKET_LIST">random_index</field>
+    <value name="SYMBOL">
+      <block type="logic_switch_symbol">
+        <mutation count="7"></mutation>
+        <field name="INDEX_VAR">SymbolIndex</field>
+        <field name="SYMBOL0">1HZ10V</field>
+        <field name="SYMBOL1">1HZ15V</field>
+        <field name="SYMBOL2">1HZ25V</field>
+        <field name="SYMBOL3">1HZ30V</field>
+        <field name="SYMBOL4">1HZ50V</field>
+        <field name="SYMBOL5">1HZ75V</field>
+        <field name="SYMBOL6">1HZ90V</field>
+      </block>
+    </value>
+  </block>
+</statement>
+
+<!-- BEFORE PURCHASE: increment SymbolIndex (rotate) so MARKET sees the next symbol.
+     Behavior: SymbolIndex := (SymbolIndex + 1) mod 7
+     This ensures a simple round-robin rotation across the seven symbols.
+-->
+<statement name="BEFORE_PURCHASE">
+  <block type="variables_set">
+    <field name="VAR" id="symIndex">SymbolIndex</field>
+    <value name="VALUE">
+      <block type="math_arithmetic">
+        <field name="OP">MOD</field>
+        <value name="A">
+          <block type="math_arithmetic">
+            <field name="OP">ADD</field>
+            <value name="A">
+              <block type="variables_get"><field name="VAR" id="symIndex">SymbolIndex</field></block>
+            </value>
+            <value name="B">
+              <block type="math_number"><field name="NUM">1</field></block>
+            </value>
+          </block>
+        </value>
+        <value name="B">
+          <block type="math_number"><field name="NUM">7</field></block>
+        </value>
+      </block>
+    </value>
+  </block>
+</statement>
+
+<!-- MAIN STRATEGY / PURCHASE AREA:
+     Paste your full trading logic here (Over/Under conditions, martingale, purchase, etc.).
+     Example placeholder below — replace with your approved blocks.
+-->
+<statement name="PURCHASE">
+  <block type="comment_block">
+    <field name="COMMENT">PASTE YOUR MAIN LOGIC HERE: Over/Under checks, Martingale, Purchase blocks, On Purchase handlers, etc.</field>
+  </block>
+</statement>
